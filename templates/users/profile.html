@@ -1,0 +1,45 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+    <h1>Привет, {{ user.username }}! 👋</h1>
+    
+    <div class="note-form-container">
+        <h3>➕ Новая заметка</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.title }}
+            <br>
+            {{ form.text }}
+            <button class="btn-main" type="submit" style="margin-top: 10px;">Сохранить</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>📚 Твои заметки:</h3>
+    <div class="notes-list">
+        {% for note in notes %}
+            <div class="note-card">
+                <div class="note-header">
+                    <strong>{{ note.title }}</strong>
+                    <small>{{ note.created_at|date:"d.m.Y H:i" }}</small>
+                    
+                    <form action="{% url 'Notion:delete_note' note.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delet">Удалить</button>
+                    </form>
+
+                    <form action="{% url 'Notion:edit_note' note.id %}">
+                        <button type="submit" class="btn-delet">Редактировать</button>
+                    </form>
+                    
+                    </div>
+                <div class="note-body">
+                    {{ note.text|linebreaks }}
+                </div>
+            </div>
+        {% empty %}
+            <p>Заметок пока нет.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

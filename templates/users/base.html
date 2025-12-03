@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой Django Сайт</title>
+    <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <a href="{% url 'Notion:profile' %}">Профиль</a>
+            
+            <a href="{% url 'Notion:logout' %}" class="logout-btn">Выйти</a>
+            
+        {% else %}
+            <a href="{% url 'Notion:login' %}">Вход</a>
+            <a href="{% url 'Notion:register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

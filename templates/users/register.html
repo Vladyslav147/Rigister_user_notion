@@ -1,0 +1,17 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+    <h2>Регистрация</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    
+    <p style="margin-top: 15px;">
+        Уже есть аккаунт? <a href="{% url 'Notion:login' %}" style="color: blue;">Войти</a>
+    </p>
+{% endblock %}

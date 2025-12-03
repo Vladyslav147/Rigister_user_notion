@@ -1,0 +1,190 @@
+/* --- ОСНОВНЫЕ НАСТРОЙКИ --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- МЕНЮ (НАВИГАЦИЯ) --- */
+nav {
+    background-color: #333;
+    width: 100%;
+    padding: 15px 0;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700; /* Золотой при наведении */
+}
+
+/* Кнопка выхода (делаем красненькой) */
+.logout-btn {
+    color: #ff6b6b;
+}
+.logout-btn:hover {
+    color: #ff4c4c;
+    text-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
+}
+
+/* --- КОНТЕЙНЕР (Белая карточка) --- */
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 90%;          /* На мобильных будет 90% экрана */
+    max-width: 600px;    /* Увеличили с 400 до 600, чтобы заметки влезали */
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2, h1, h3 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* --- ПОЛЯ ВВОДА (INPUTS) --- */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* Наш класс из forms.py */
+.reg-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: inherit; /* Чтобы шрифт в textarea был такой же */
+    background-color: #fafafa;
+    transition: all 0.3s;
+}
+
+.reg-input:focus {
+    border-color: #4CAF50;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.2);
+}
+
+/* --- КНОПКИ --- */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:active {
+    transform: scale(0.98); /* Эффект нажатия */
+}
+
+/* =========================================
+   НОВЫЕ СТИЛИ ДЛЯ ЗАМЕТОК (ПРОФИЛЬ)
+   ========================================= */
+
+/* Блок формы добавления заметки */
+.note-form-container {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px dashed #e0e0e0; /* Пунктирная рамка */
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* Список заметок */
+.notes-list {
+    text-align: left;
+}
+
+/* Карточка одной заметки */
+.note-card {
+    background-color: white;
+    border: 1px solid #eaeaea;
+    border-left: 5px solid #4CAF50; /* Зеленая полоска слева */
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Шапка заметки (Заголовок + Дата) */
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.note-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.note-date {
+    font-size: 13px;
+    color: #999;
+    background-color: #f5f5f5;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+/* Текст заметки */
+.note-body {
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+    white-space: pre-wrap; /* Сохраняет пробелы и переносы */
+}
+
+.btn-delet {
+    width: auto !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    background-color: #ff5c5c !important;
+    color: white !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+}

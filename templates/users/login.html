@@ -1,0 +1,23 @@
+{% extends 'users/base.html' %}
+
+{% block content %}
+    <h2>Вход на сайт</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div style="color: red; margin-bottom: 10px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+        
+        <button type="submit">Войти</button>
+    </form>
+    
+    <p style="margin-top: 15px;">
+        Нет аккаунта? <a href="{% url 'Notion:register' %}" style="color: blue;">Регистрация</a>
+    </p>
+{% endblock %}
